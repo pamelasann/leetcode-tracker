@@ -295,15 +295,23 @@ export default class GithubService {
       throw new Error("No problem or code available for formatting");
     }
 
-    const currentDate = new Date().toLocaleString();
+    // Determine which date to use: submission timestamp from LeetCode or current date
+    let submissionDate;
+    if (this.problem.submissionTimestamp) {
+      // Convert Unix timestamp (seconds) to Date, then format with locale
+      submissionDate = new Date(this.problem.submissionTimestamp * 1000).toLocaleString();
+    } else {
+      // Fallback for manually submitted code (not from LeetCode sync)
+      submissionDate = new Date().toLocaleString();
+    }
 
     // Get appropriate comment format for the programming language
     const commentFormat = this.getCommentFormat(
       this.problem.language.extension
     );
 
-    // Create header with timestamp
-    let header = `${commentFormat.line} Last updated: ${currentDate}\n`;
+    // Create header with submission timestamp
+    let header = `${commentFormat.line} Last submission: ${submissionDate}\n`;
 
     // Add user comment if provided
     if (this.comment && this.comment.trim()) {
