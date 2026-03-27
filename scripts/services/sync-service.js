@@ -392,6 +392,7 @@ export default class SyncService {
         );
         problemObj.language = LanguageUtils.getLanguageInfo(submission.lang);
         problemObj.code = submission.code;
+        problemObj.submissionTimestamp = submission.timestamp;
 
         totalFilesForProblem++;
 

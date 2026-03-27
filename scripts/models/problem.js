@@ -8,6 +8,7 @@ export default class Problem {
     this.problemUrl = "";
     this.code = "";
     this.language = {};
+    this.submissionTimestamp = null;
   }
 
   loadProblemFromDOM() {
